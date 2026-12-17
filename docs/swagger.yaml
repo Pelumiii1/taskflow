@@ -1,0 +1,39 @@
+definitions:
+  handlers.TaskListResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.Task'
+        type: array
+      success:
+        type: boolean
+    type: object
+  models.Task:
+    properties:
+      completed:
+        type: boolean
+      description:
+        type: string
+      id:
+        type: integer
+      title:
+        type: string
+    type: object
+info:
+  contact: {}
+  description: API for creating, listing, retrieving, updating, and deleting tasks.
+  title: TaskFlow API
+paths:
+  /api/tasks:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.TaskListResponse'
+      summary: List all tasks
+      tags:
+      - Tasks
+swagger: "2.0"

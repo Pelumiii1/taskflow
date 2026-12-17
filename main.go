@@ -1,3 +1,5 @@
+// @title TaskFlow API
+// @description API for creating, listing, retrieving, updating, and deleting tasks.
 package main
 
 import (
